@@ -1,0 +1,33 @@
+# MobileNetV3-Large + FPN-lite + CenterNet head, 320x320, PASCAL VOC 2007 trainval -> test.
+model:
+  num_classes: 20
+  input_size: 320
+  neck_channels: 96
+  head_channels: 64
+  max_detections: 100
+  pretrained: weights/mobilenetv3_large_imagenet.pt   # scripts/fetch_weights.py
+
+data:
+  root: data/pascal_2007
+  train_splits: [train, valid]
+  test_split: test
+  scale_range: [0.6, 1.4]
+  shift: 0.2
+  flip: 0.5
+  color_jitter: 0.4
+  num_workers: 2
+
+train:
+  epochs: 40
+  batch_size: 32
+  lr: 0.0015
+  weight_decay: 0.001
+  warmup_iters: 300
+  ema_decay: 0.9998
+  hm_weight: 1.0
+  wh_weight: 0.1
+  off_weight: 1.0
+  bf16: true
+  eval_every: 0        # test split is evaluated once, at the end
+  seed: 0
+  out_dir: runs/voc_mbv3_320
