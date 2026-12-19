@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# datasets, downloaded weights and training runs stay out of git
+/data/
+/weights/
+/runs/
+*.pt
+*.pth
+
+# exported models live in models/ (see models/README.md); scratch exports elsewhere are ignored
+*.onnx
+!models/*.onnx
+
+# the demo GIF is committed; the full-length video it is cut from is not
+assets/*.mp4
+assets/*.avi
